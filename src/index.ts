@@ -1,10 +1,15 @@
 import { serve } from "bun";
 import index from "./index.html";
+import safeKit from "./safe-kit.html";
 
 const server = serve({
   routes: {
-    // Serve index.html for all unmatched routes.
+    // Serve dissolution page for all unmatched routes (default).
     "/*": index,
+
+    // Explicit page routes.
+    "/dissolution": index,
+    "/safekit": safeKit,
 
     "/api/hello": {
       async GET(req) {
